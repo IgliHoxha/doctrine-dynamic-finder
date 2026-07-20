@@ -1,0 +1,16 @@
+parameters:
+    level: 8
+    # PHPUnit assertions such as assertContainsOnlyInstancesOf() are intentionally
+    # redundant with the PHPDoc types; don't treat those docblock types as certain.
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - src
+        - tests
+    tmpDir: .phpstan.cache
+    ignoreErrors:
+        # Doctrine assigns generated identifiers via reflection, so PHPStan cannot see
+        # the `int` ever being written to the `?int $id` property on the test fixtures.
+        -
+            identifier: property.unusedType
+            paths:
+                - tests/Fixtures/*
