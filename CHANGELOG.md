@@ -10,10 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0]
 
 ### Added
-- `DynamicFinderTrait` — adds `findBy*` / `findOneBy*` dynamic finders to any
+- `DynamicFinderTrait`: adds `findBy*` / `findOneBy*` dynamic finders to any
   Doctrine `EntityRepository` (or Symfony `ServiceEntityRepository`).
-- `DynamicFinderEntityRepository` — convenience base class that already mixes in the trait.
-- `FinderMethodParser` + `ParsedFinderMethod` — a pure, unit-tested parser that turns a
+- `DynamicFinderEntityRepository`: convenience base class that already mixes in the trait.
+- `FinderMethodParser` + `ParsedFinderMethod`: a pure, unit-tested parser that turns a
   method name into filter fields and fetch-joined relations.
 - `And` field separator, `With` relation separator, with word-boundary-safe matching so
   field names like `brand`, `withdrawal` and `grandTotal` are left intact.

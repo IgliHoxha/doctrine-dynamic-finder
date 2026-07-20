@@ -15,7 +15,7 @@ $books = $bookRepository->findByStatusAndType('published', 'novel');
 $book  = $bookRepository->findOneByIdWithAuthorAndComments($id); // + fetch-joins the relations
 ```
 
-No query builders to hand-write, no repository methods to maintain — just a naming convention.
+No query builders to hand-write, no repository methods to maintain: just a naming convention.
 Framework-agnostic, with first-class Symfony support.
 
 > This package modernises a pattern that lived as a single `__call` method inside a private
@@ -38,7 +38,7 @@ Requirements: **PHP ≥ 8.3** and **doctrine/orm ^3.0**.
 
 ### 1. Symfony (`ServiceEntityRepository`)
 
-Mix the trait into your repository — that's the whole integration:
+Mixing the trait into your repository is the whole integration:
 
 ```php
 use App\Entity\Book;
@@ -116,7 +116,7 @@ arguments; they are `LEFT JOIN`ed and `SELECT`ed so the association is loaded up
 | Method call                                       | Resulting query (conceptually)                                             |
 |---------------------------------------------------|----------------------------------------------------------------------------|
 | `findByStatus('published')`                       | `WHERE status = ?`                                                          |
-| `findOneByEmail('a@b.c')`                          | `WHERE email = ?` — one result                                             |
+| `findOneByEmail('a@b.c')`                          | `WHERE email = ?` (one result)                                             |
 | `findByStatusAndType('published', 'novel')`       | `WHERE status = ? AND type = ?`                                            |
 | `findOneByIdWithAuthor($id)`                       | `WHERE id = ?` + `LEFT JOIN … author`                                     |
 | `findByAuthorWithBooksAndReviews($author)`        | `WHERE author = ?` + `LEFT JOIN … books` + `LEFT JOIN … reviews`         |
@@ -161,11 +161,11 @@ otherwise a standard `\BadMethodCallException` is thrown.
 
 The magic lives in a small, single-responsibility design:
 
-- **`FinderMethodParser`** — a pure parser (no Doctrine, no DB) that turns a method name into a
+- **`FinderMethodParser`**: a pure parser (no Doctrine, no DB) that turns a method name into a
   `ParsedFinderMethod` value object (`single`, `fields[]`, `relations[]`). Trivial to unit-test.
-- **`DynamicFinderTrait`** — implements `__call`, asks the parser for a plan, then builds and runs
+- **`DynamicFinderTrait`**: implements `__call`, asks the parser for a plan, then builds and runs
   a `QueryBuilder` from it.
-- **`DynamicFinderEntityRepository`** — a thin base class that just `use`s the trait.
+- **`DynamicFinderEntityRepository`**: a thin base class that just `use`s the trait.
 
 ---
 
