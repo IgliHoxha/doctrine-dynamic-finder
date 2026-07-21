@@ -46,6 +46,7 @@
         "phpstan": "phpstan analyse",
         "cs": "php-cs-fixer fix --dry-run --diff",
         "cs-fix": "php-cs-fixer fix",
+        "bench": "@php bin/benchmark-parser.php",
         "check": [
             "@cs",
             "@phpstan",

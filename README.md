@@ -67,6 +67,12 @@ final class BookRepository extends ServiceEntityRepository
 The `@method` annotations are optional but recommended: they give you IDE autocompletion and
 keep static analysis (PHPStan/Psalm) happy for the otherwise-magic calls.
 
+> **No Symfony bundle needed.** Integration is a trait, not a container service, so this library
+> works in Symfony out of the box: no bundle to register, nothing to configure. A thin companion
+> bundle (`iglihoxha/doctrine-dynamic-finder-bundle`) is planned only if framework-level features
+> arrive (for example a compiler pass that auto-applies the trait, or app-wide config). It would
+> depend on this library, never replace it. Non-Symfony apps keep using the library directly.
+
 ### 2. Plain Doctrine ORM
 
 Either use the trait on your own `EntityRepository` subclass, or extend the ready-made base class:

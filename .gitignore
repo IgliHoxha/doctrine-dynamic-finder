@@ -7,3 +7,7 @@ composer.lock
 /.vscode/
 *.log
 .DS_Store
+
+# Local AI assistant instructions, kept out of the published library
+/CLAUDE.md
+/.claude/
